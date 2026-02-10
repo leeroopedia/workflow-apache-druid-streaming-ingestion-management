@@ -1,0 +1,68 @@
+# Default configuration for Druid Streaming Ingestion Management
+# ---------------------------------------------------------------
+# Copy this file and customize for your environment.
+
+druid:
+  # URL of the Druid Router or Overlord
+  router_url: "http://localhost:8888"
+  # Request timeout in seconds
+  timeout: 30
+  # Basic auth credentials (leave empty if not required)
+  username: ""
+  password: ""
+
+# Supervisor defaults
+supervisor:
+  # "kafka" or "kinesis"
+  source_type: "kafka"
+
+  # Kafka-specific settings
+  kafka:
+    bootstrap_servers: "localhost:9092"
+    topic: "my-topic"
+    consumer_properties: {}
+    # consumer_properties:
+    #   security.protocol: "SASL_SSL"
+    #   sasl.mechanism: "PLAIN"
+
+  # Kinesis-specific settings
+  kinesis:
+    stream: "my-stream"
+    region: "us-east-1"
+    endpoint: ""  # Leave empty for default
+
+  # Common ingestion settings
+  ingestion:
+    use_earliest_offset: true
+    input_format:
+      type: "json"
+    task_duration: "PT3600S"
+    completion_timeout: "PT1800S"
+
+  # Data schema defaults
+  schema:
+    datasource: "my-datasource"
+    segment_granularity: "HOUR"
+    query_granularity: "none"
+    rollup: false
+    timestamp_column: "__time"
+    timestamp_format: "iso"
+
+  # Tuning parameters
+  tuning:
+    max_rows_in_memory: 1000000
+    max_bytes_in_memory: 0
+    max_rows_per_segment: 5000000
+    intermediate_persist_period: "PT10M"
+    max_pending_persists: 0
+    report_parse_exceptions: false
+
+# Sampler settings
+sampler:
+  num_rows: 500
+  timeout_ms: 15000
+
+# Monitoring settings
+monitoring:
+  poll_interval: 5.0   # seconds between status polls
+  max_attempts: 60      # max polls before timeout
